@@ -1,0 +1,19 @@
+{
+  "name": "genecare-system",
+  "version": "1.0.0",
+  "description": "GeneCare - Secure Genetic Counseling Management System",
+  "main": "server/server.js",
+  "scripts": {
+    "server": "cd server && npm start",
+    "server:dev": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && node scripts/seed.js",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client\""
+  },
+  "keywords": ["mern", "genetic-counseling", "healthcare", "react", "express", "mongodb"],
+  "author": "GeneCare Team",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
