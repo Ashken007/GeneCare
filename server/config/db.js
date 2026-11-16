@@ -1,12 +1,26 @@
+
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/genecare_db');
-    console.log(`[DB] MongoDB Connected: ${conn.connection.host}`);
+    const mongoURI = process.env.MONGODB_URI;
+
+    if (!mongoURI) {
+      throw new Error('MONGODB_URI is not configured');
+    }
+
+    const conn = await mongoose.connect(mongoURI);
+
+    console.log(
+      `[DB] MongoDB Connected: ${conn.connection.host}`
+    );
+
   } catch (error) {
-    console.error(`[DB Error] MongoDB Connection Failure: ${error.message}`);
-    // In production we exit process, but for dev fallback we log clearly
+    console.error(
+      `[DB Error] MongoDB Connection Failure: ${error.message}`
+    );
+
+    process.exit(1);
   }
 };
 
