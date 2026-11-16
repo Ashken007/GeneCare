@@ -27,30 +27,33 @@ connectDB();
 
 // Middleware
 
+
+// Middleware
+
 const allowedOrigins = [
   'http://localhost:5173',
   'https://gene-care-steel.vercel.app'
 ];
 
-app.use(cors({
+const corsOptions = {
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
+    console.error('[CORS] Blocked origin:', origin);
     return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
-}));
+};
 
-app.options(/.*/, cors({
-  origin: allowedOrigins,
-  credentials: true
-}));
+app.use(cors(corsOptions));
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 app.use(express.urlencoded({ extended: true }));
 
 // Uploads static directory
