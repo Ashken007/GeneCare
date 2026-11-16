@@ -27,13 +27,15 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const path = require('path');
-const fs   = require('fs');
-require('dotenv').config({ path: path.join(__dirname, '../.env') });
+const fs = require('fs');
+require('dotenv').config({
+  path: path.resolve(__dirname, '../../.env')
+});
 
-const User         = require('../models/User');
-const Patient      = require('../models/Patient');
-const Counselor    = require('../models/Counselor');
-const Appointment  = require('../models/Appointment');
+const User = require('../models/User');
+const Patient = require('../models/Patient');
+const Counselor = require('../models/Counselor');
+const Appointment = require('../models/Appointment');
 const FamilyMember = require('../models/FamilyMember');
 const Notification = require('../models/Notification');
 
@@ -49,11 +51,11 @@ const DEMO_EMAILS = [
   'sarah.jenkins@genecare.com', 'michael.vance@genecare.com',
   'priya.sharma@genecare.com', 'james.okafor@genecare.com',
   'elena.novak@genecare.com', 'lisa.tran@genecare.com', 'raj.patel@genecare.com',
-  'patient1@genecare.com','patient2@genecare.com','patient3@genecare.com',
-  'patient4@genecare.com','patient5@genecare.com','patient6@genecare.com',
-  'patient7@genecare.com','patient8@genecare.com','patient9@genecare.com',
-  'patient10@genecare.com','patient11@genecare.com','patient12@genecare.com',
-  'patient13@genecare.com','patient14@genecare.com','patient15@genecare.com',
+  'patient1@genecare.com', 'patient2@genecare.com', 'patient3@genecare.com',
+  'patient4@genecare.com', 'patient5@genecare.com', 'patient6@genecare.com',
+  'patient7@genecare.com', 'patient8@genecare.com', 'patient9@genecare.com',
+  'patient10@genecare.com', 'patient11@genecare.com', 'patient12@genecare.com',
+  'patient13@genecare.com', 'patient14@genecare.com', 'patient15@genecare.com',
 ];
 
 /**
@@ -67,9 +69,9 @@ async function repairDemoPasswords() {
   };
   // Counselors
   ['sarah.jenkins', 'michael.vance', 'priya.sharma', 'james.okafor',
-   'elena.novak', 'lisa.tran', 'raj.patel'].forEach(n => {
-    demoPasswordMap[`${n}@genecare.com`] = 'Counselor@123';
-  });
+    'elena.novak', 'lisa.tran', 'raj.patel'].forEach(n => {
+      demoPasswordMap[`${n}@genecare.com`] = 'Counselor@123';
+    });
   // Patients
   for (let i = 1; i <= 15; i++) {
     demoPasswordMap[`patient${i}@genecare.com`] = 'Patient@123';
@@ -154,6 +156,8 @@ const seedData = async () => {
   try {
     const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/genecare_db';
     await mongoose.connect(mongoUri);
+    console.log('[Seed] Connected database:', mongoose.connection.name);
+    console.log('[Seed] Connected host:', mongoose.connection.host);
     console.log('[Seed] Connected to MongoDB...\n');
 
     // ── Step 0: Fix any previously double-hashed demo passwords ──────────────
@@ -167,10 +171,10 @@ const seedData = async () => {
     console.log(`[Seed] Admin accounts currently in DB: ${adminCount}`);
 
     const { user: adminUser } = await upsertUser({
-      name:  'System Admin',
+      name: 'System Admin',
       email: 'admin@genecare.com',
       password: 'Admin@123',
-      role:  'admin',
+      role: 'admin',
       phone: '+1 800-555-0199',
     });
     console.log(`[Seed] Admin: ${adminUser.email} ${adminUser._id === null ? 'created' : '(existing)'}`);
@@ -186,8 +190,8 @@ const seedData = async () => {
           qualifications: 'Ph.D., Certified Genetic Counselor (CGC)',
           experienceYears: 8,
           bio: 'Specializing in BRCA1/2 mutations, Lynch syndrome, and hereditary breast/ovarian cancer.',
-          availableDays: ['Monday','Tuesday','Wednesday','Thursday','Friday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','11:00 AM','02:00 PM','03:00 PM','04:00 PM'],
+          availableDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM', '04:00 PM'],
         },
       },
       {
@@ -197,8 +201,8 @@ const seedData = async () => {
           qualifications: 'M.Sc. Human Genetics, MSGC',
           experienceYears: 6,
           bio: 'Expert in carrier screening, chromosomal abnormalities, and pediatric neurodevelopmental disorders.',
-          availableDays: ['Monday','Wednesday','Friday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','11:00 AM','02:00 PM','03:00 PM'],
+          availableDays: ['Monday', 'Wednesday', 'Friday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM'],
         },
       },
       // 5 NEW COUNSELORS
@@ -209,8 +213,8 @@ const seedData = async () => {
           qualifications: 'M.D., Clinical Geneticist, FACMG',
           experienceYears: 10,
           bio: 'Focused on inherited cardiomyopathies, channelopathies (Long QT, Brugada), and familial hypercholesterolemia.',
-          availableDays: ['Tuesday','Thursday','Friday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','11:00 AM','02:00 PM','04:00 PM'],
+          availableDays: ['Tuesday', 'Thursday', 'Friday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '04:00 PM'],
         },
       },
       {
@@ -220,8 +224,8 @@ const seedData = async () => {
           qualifications: 'Ph.D. Neuroscience, Certified Genetic Counselor',
           experienceYears: 7,
           bio: 'Specializes in Huntington disease, spinocerebellar ataxias, familial ALS, and undiagnosed rare disease cases.',
-          availableDays: ['Monday','Tuesday','Wednesday','Thursday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','01:00 PM','02:00 PM','03:00 PM'],
+          availableDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '01:00 PM', '02:00 PM', '03:00 PM'],
         },
       },
       {
@@ -231,8 +235,8 @@ const seedData = async () => {
           qualifications: 'M.Sc. Genetic Counseling, CCGC',
           experienceYears: 5,
           bio: 'Guides couples through preconception carrier screening, IVF genetic testing options, and recurrent miscarriage evaluation.',
-          availableDays: ['Monday','Wednesday','Thursday','Friday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','11:00 AM','03:00 PM','04:00 PM'],
+          availableDays: ['Monday', 'Wednesday', 'Thursday', 'Friday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '03:00 PM', '04:00 PM'],
         },
       },
       {
@@ -242,8 +246,8 @@ const seedData = async () => {
           qualifications: 'M.Sc. Biochemistry, Board-Certified Genetic Counselor',
           experienceYears: 9,
           bio: 'Expert in inborn errors of metabolism, lysosomal storage disorders, and PKU management.',
-          availableDays: ['Tuesday','Thursday'],
-          availableTimeSlots: ['09:00 AM','11:00 AM','02:00 PM','04:00 PM'],
+          availableDays: ['Tuesday', 'Thursday'],
+          availableTimeSlots: ['09:00 AM', '11:00 AM', '02:00 PM', '04:00 PM'],
         },
       },
       {
@@ -253,8 +257,8 @@ const seedData = async () => {
           qualifications: 'M.B.B.S., M.Sc. Medical Genetics',
           experienceYears: 11,
           bio: 'Specializes in sickle cell disease, thalassaemia, haemophilia, and hereditary thrombophilia counseling.',
-          availableDays: ['Monday','Tuesday','Wednesday','Thursday','Friday'],
-          availableTimeSlots: ['09:00 AM','10:00 AM','11:00 AM','02:00 PM','03:00 PM','04:00 PM'],
+          availableDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          availableTimeSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM', '04:00 PM'],
         },
       },
     ];
@@ -470,16 +474,16 @@ const seedData = async () => {
     // ────────────────────────────────────────────────────────────
     const demoAppts = [
       // new patient email, counselorObj, daysFromNow, slot, reason
-      ['patient6@genecare.com',  c3, +3,  '10:00 AM', 'Inherited cardiomyopathy risk assessment following fathers sudden cardiac death.', 'Confirmed'],
-      ['patient7@genecare.com',  c4, +5,  '09:00 AM', 'Early-onset Parkinson disease in father — evaluating LRRK2 G2019S variant risk.', 'Pending'],
-      ['patient8@genecare.com',  c5, +2,  '03:00 PM', 'Partner carrier testing for cystic fibrosis (CFTR delta-F508) prior to conception.', 'Confirmed'],
-      ['patient9@genecare.com',  c6, +7,  '11:00 AM', 'Gaucher disease type 1 in father — GBA variant cascade testing and enzyme review.', 'Pending'],
-      ['patient10@genecare.com', c7, +4,  '02:00 PM', 'Sickle cell disease in siblings — haemoglobinopathy carrier status and reproductive options.', 'Confirmed'],
-      ['patient11@genecare.com', c3, +6,  '04:00 PM', 'Familial hypercholesterolaemia — LDLR variant cascade testing from father.', 'Pending'],
-      ['patient12@genecare.com', c7, +1,  '09:00 AM', 'Sickle cell disease in brother — haemoglobin electrophoresis review and family planning.', 'Confirmed'],
-      ['patient13@genecare.com', c5, +8,  '10:00 AM', 'SMN1 deletion in father (SMA) — preconception carrier status and IVF options.', 'Pending'],
+      ['patient6@genecare.com', c3, +3, '10:00 AM', 'Inherited cardiomyopathy risk assessment following fathers sudden cardiac death.', 'Confirmed'],
+      ['patient7@genecare.com', c4, +5, '09:00 AM', 'Early-onset Parkinson disease in father — evaluating LRRK2 G2019S variant risk.', 'Pending'],
+      ['patient8@genecare.com', c5, +2, '03:00 PM', 'Partner carrier testing for cystic fibrosis (CFTR delta-F508) prior to conception.', 'Confirmed'],
+      ['patient9@genecare.com', c6, +7, '11:00 AM', 'Gaucher disease type 1 in father — GBA variant cascade testing and enzyme review.', 'Pending'],
+      ['patient10@genecare.com', c7, +4, '02:00 PM', 'Sickle cell disease in siblings — haemoglobinopathy carrier status and reproductive options.', 'Confirmed'],
+      ['patient11@genecare.com', c3, +6, '04:00 PM', 'Familial hypercholesterolaemia — LDLR variant cascade testing from father.', 'Pending'],
+      ['patient12@genecare.com', c7, +1, '09:00 AM', 'Sickle cell disease in brother — haemoglobin electrophoresis review and family planning.', 'Confirmed'],
+      ['patient13@genecare.com', c5, +8, '10:00 AM', 'SMN1 deletion in father (SMA) — preconception carrier status and IVF options.', 'Pending'],
       ['patient14@genecare.com', c4, +10, '02:00 PM', 'Huntington disease in father (CAG >40) — predictive testing counselling session.', 'Confirmed'],
-      ['patient15@genecare.com', c6, +5,  '11:00 AM', 'FMR1 premutation in mother (FXTAS) — fragile X ovarian insufficiency and offspring risk.', 'Pending'],
+      ['patient15@genecare.com', c6, +5, '11:00 AM', 'FMR1 premutation in mother (FXTAS) — fragile X ovarian insufficiency and offspring risk.', 'Pending'],
     ];
 
     for (const [email, counselorObj, daysOffset, slot, reason, status] of demoAppts) {
