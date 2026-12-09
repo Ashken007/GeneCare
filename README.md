@@ -4,6 +4,10 @@ GeneCare is a web-based management system designed to organize genetic counselin
 
 The application supports appointment scheduling, patient records, family history management, genetic report handling, consultations, and follow-up tracking.
 
+## 🌐 Live
+
+[https://gene-care-steel.vercel.app/](https://gene-care-steel.vercel.app/)
+
 ## ✨ Features
 
 ### 👤 Role-Based Access
